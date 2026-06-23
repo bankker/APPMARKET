@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: wukong-market-server
+  datasource:
+    url: ${WUKONG_DB_URL:jdbc:postgresql://localhost:5432/wukong_market}
+    username: ${WUKONG_DB_USER:wukong}
+    password: ${WUKONG_DB_PASSWORD:wukong}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # schema is owned by Flyway; Hibernate only validates that entities match it
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: ${WUKONG_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Object storage for plugin artifacts (S3-compatible; MinIO in dev). See WukongStorageProperties.
+wukong:
+  storage:
+    type: ${WUKONG_STORAGE_TYPE:s3}            # s3 | memory
+    endpoint: ${WUKONG_STORAGE_ENDPOINT:http://localhost:9000}
+    region: ${WUKONG_STORAGE_REGION:us-east-1}
+    bucket: ${WUKONG_STORAGE_BUCKET:wukong-artifacts}
+    access-key: ${WUKONG_STORAGE_ACCESS_KEY:minioadmin}
+    secret-key: ${WUKONG_STORAGE_SECRET_KEY:minioadmin}
+    path-style-access: ${WUKONG_STORAGE_PATH_STYLE:true}
+    auto-create-bucket: ${WUKONG_STORAGE_AUTO_CREATE_BUCKET:true}
+  seed:
+    enabled: ${WUKONG_SEED_ENABLED:false}      # dev seed of a sample plugin (M1 verification)
+  # Artifact signing (§4). The private key comes from a secret store / KMS at runtime — NEVER commit it.
+  signing:
+    enabled: ${WUKONG_SIGNING_ENABLED:true}
+    key-id: ${WUKONG_SIGNING_KEY_ID:wm-key-dev}
+    private-key-pem: ${WUKONG_SIGNING_PRIVATE_KEY_PEM:}
+    private-key-path: ${WUKONG_SIGNING_PRIVATE_KEY_PATH:}
+    public-key-pem: ${WUKONG_SIGNING_PUBLIC_KEY_PEM:}
+    public-key-path: ${WUKONG_SIGNING_PUBLIC_KEY_PATH:}
+    dev-ephemeral-key: ${WUKONG_SIGNING_DEV_EPHEMERAL:false}   # DEV ONLY
+  # Artifact distribution (§2.4): direct byte stream, or 302 to a presigned/CDN URL.
+  distribution:
+    mode: ${WUKONG_DISTRIBUTION_MODE:direct}                  # direct | redirect
+    presign-ttl-seconds: ${WUKONG_PRESIGN_TTL:300}
+  # Operator/admin surface (/api/admin/v1). Blank ⇒ disabled (fail closed).
+  admin:
+    token: ${WUKONG_ADMIN_TOKEN:}
+  # Billing (M5): developer revenue share.
+  billing:
+    developer-share: ${WUKONG_DEVELOPER_SHARE:0.70}
+
+logging:
+  level:
+    ai.wukong.market: INFO

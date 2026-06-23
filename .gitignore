@@ -1,0 +1,31 @@
+# Build output
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — the signing private key and storage creds MUST NOT be committed (contract §4).
+*.pem
+*.key
+*.p12
+*.jks
+.env
+.env.*
+secrets/
+local-keys/
+
+# Logs / local data
+*.log
+/data/

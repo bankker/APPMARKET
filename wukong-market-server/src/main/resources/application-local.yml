@@ -1,0 +1,19 @@
+# Local dev profile: assumes `docker compose up` (Postgres + MinIO) is running, and seeds a sample
+# plugin so the M1 catalog endpoints return data. Activate with: --spring.profiles.active=local
+wukong:
+  storage:
+    type: s3
+    endpoint: http://localhost:9000
+    bucket: wukong-artifacts
+    path-style-access: true
+    auto-create-bucket: true
+  seed:
+    enabled: true
+  signing:
+    enabled: true
+    key-id: wm-key-dev
+    dev-ephemeral-key: true     # local dev: generate an ephemeral signing key on startup
+  distribution:
+    mode: direct                # set to 'redirect' to 302 to MinIO presigned URLs
+  admin:
+    token: dev-admin-token      # local-only operator token for /api/admin/v1

@@ -1,6 +1,36 @@
-# Local dev dependencies for WukongMarket: PostgreSQL + MinIO (S3-compatible object storage).
-# Usage: `docker compose up -d`, then run the server with the `local` Spring profile.
+# WukongMarket local stack: the server + PostgreSQL + MinIO (S3-compatible object storage).
+# Usage: `docker compose up --build`  → API at http://localhost:8080
+# (Or `docker compose up -d postgres minio` to run only the deps and start the server yourself.)
 services:
+  app:
+    build: .                       # multi-stage Dockerfile at the repo root
+    container_name: wukong-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      WUKONG_DB_URL: jdbc:postgresql://postgres:5432/wukong_market
+      WUKONG_DB_USER: wukong
+      WUKONG_DB_PASSWORD: wukong
+      WUKONG_STORAGE_ENDPOINT: http://minio:9000
+      WUKONG_STORAGE_ACCESS_KEY: minioadmin
+      WUKONG_STORAGE_SECRET_KEY: minioadmin
+      WUKONG_SEED_ENABLED: "true"            # seed a sample plugin (acme.invoice-sync)
+      WUKONG_SIGNING_DEV_EPHEMERAL: "true"   # DEV ONLY: generate a throwaway signing key on boot
+      WUKONG_ADMIN_TOKEN: dev-admin-token    # operator token for /api/admin/v1
+    ports:
+      - "8088:8080"   # API on host :8088 (8080 is taken by another container)
+
+  web:
+    build: ./wukong-market-web      # Vue 3 SPA served by nginx (proxies /api → app:8080)
+    container_name: wukong-web
+    depends_on:
+      - app
+    ports:
+      - "8090:80"     # front-end at http://localhost:8090
+
   postgres:
     image: postgres:16
     container_name: wukong-postgres
@@ -9,7 +39,7 @@ services:
       POSTGRES_USER: wukong
       POSTGRES_PASSWORD: wukong
     ports:
-      - "5432:5432"
+      - "5544:5432"   # host :5544 (5432 is taken)
     volumes:
       - wukong_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -26,8 +56,8 @@ services:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin
     ports:
-      - "9000:9000"   # S3 API
-      - "9001:9001"   # web console
+      - "9010:9000"   # S3 API on host :9010 (9000 is taken)
+      - "9011:9001"   # web console on host :9011
     volumes:
       - wukong_minio:/data
     healthcheck:

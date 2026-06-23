@@ -19,11 +19,12 @@ public final class DevViews {
         }
     }
 
-    public record PluginView(String pluginId, String name, String status, String type, String trustTier,
-                             String category, String latestVersion, long installCount, String pricingModel) {
+    public record PluginView(String pluginId, String name, String status, String reviewState, String type,
+                             String trustTier, String category, String latestVersion, long installCount,
+                             String pricingModel) {
         public static PluginView of(Plugin p) {
-            return new PluginView(p.getPluginId(), p.getName(), p.getStatus(), p.getType(), p.getTrustTier(),
-                    p.getCategory(), p.getLatestVersion(), p.getInstallCount(), p.getPricingModel());
+            return new PluginView(p.getPluginId(), p.getName(), p.getStatus(), p.getReviewState(), p.getType(),
+                    p.getTrustTier(), p.getCategory(), p.getLatestVersion(), p.getInstallCount(), p.getPricingModel());
         }
     }
 

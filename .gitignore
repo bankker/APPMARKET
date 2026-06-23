@@ -29,3 +29,8 @@ local-keys/
 # Logs / local data
 *.log
 /data/
+
+# Front-end (Node)
+node_modules/
+dist/
+.vite/

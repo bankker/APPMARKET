@@ -28,4 +28,8 @@ public class PluginDetail {
     private String latestVersion;
     private List<String> requestedScopes;
     private Pricing pricing;
+    /** Plugin form, e.g. {@code ai_app} (contract v1.1, additive). */
+    private String type;
+    /** Derived trust tier: {@code declarative|connected|sandboxed} (v1.1, additive). */
+    private String trustTier;
 }

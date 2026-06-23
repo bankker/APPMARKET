@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wukong-web",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "up", "web", "--no-recreate"],
+      "port": 8090,
+      "autoPort": true
+    }
+  ]
+}

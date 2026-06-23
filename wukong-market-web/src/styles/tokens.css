@@ -1,0 +1,39 @@
+/* WukongMarket design tokens — mirrors docs design system; exposed as --wk-* to align with CRM vars. */
+:root {
+  /* Brand · Clay (悟空主色) */
+  --wk-clay-50: #FBF0EB;  --wk-clay-100: #F8E1D8; --wk-clay-200: #F0C3B2; --wk-clay-300: #E69E84;
+  --wk-clay-400: #DD7857; --wk-clay-500: #D45B36; --wk-clay-600: #B8472A; --wk-clay-700: #973A24;
+  --wk-clay-800: #7A3120; --wk-clay-900: #65291C;
+  --wk-color-primary: #D45B36;
+  --wk-color-primary-dark: #B8472A;
+
+  /* Neutral · Stone */
+  --wk-stone-0: #FFFFFF;  --wk-stone-50: #F7F6F4; --wk-stone-100: #EFEDEA; --wk-stone-200: #E7E5E4;
+  --wk-stone-300: #D6D3D1; --wk-stone-400: #A8A29E; --wk-stone-500: #78716C; --wk-stone-600: #57534E;
+  --wk-stone-700: #44403C; --wk-stone-800: #292524; --wk-stone-900: #1C1917;
+
+  --wk-color-bg: #F7F6F4;
+  --wk-color-surface: #FFFFFF;
+  --wk-color-fg: #1C1917;
+  --wk-color-muted: #78716C;
+  --wk-color-faint: #A8A29E;
+  --wk-color-border: #E7E5E4;
+  --wk-color-border-soft: #EFEDEA;
+
+  /* trustTier (core) */
+  --wk-tier-declarative-fg: #047857; --wk-tier-declarative-bg: #ECFDF5; --wk-tier-declarative-border: #A7F3D0;
+  --wk-tier-connected-fg: #1D4ED8;   --wk-tier-connected-bg: #EFF6FF;   --wk-tier-connected-border: #BFDBFE;
+  --wk-tier-sandboxed-fg: #6D28D9;   --wk-tier-sandboxed-bg: #F5F3FF;   --wk-tier-sandboxed-border: #DDD6FE;
+
+  /* Semantic */
+  --wk-success: #059669; --wk-warning: #B45309; --wk-danger: #DC2626; --wk-info: #2563EB;
+  --wk-success-bg: #ECFDF5; --wk-warning-bg: #FFFBEB; --wk-danger-bg: #FEF2F2; --wk-info-bg: #EFF6FF;
+
+  /* Radius / shadow / type */
+  --wk-radius-sm: 6px; --wk-radius-md: 10px; --wk-radius-lg: 14px; --wk-radius-pill: 999px;
+  --wk-shadow-sm: 0 1px 2px rgba(28,25,23,.06);
+  --wk-shadow-md: 0 2px 8px rgba(28,25,23,.09);
+  --wk-shadow-lg: 0 12px 30px rgba(28,25,23,.13);
+  --wk-font: 'Inter', system-ui, -apple-system, sans-serif;
+  --wk-mono: 'JetBrains Mono', ui-monospace, monospace;
+}

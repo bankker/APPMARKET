@@ -94,6 +94,8 @@ public class CatalogService {
                 .latestVersion(p.getLatestVersion())
                 .requestedScopes(requestedScopesOfLatest(p))
                 .pricing(toPricing(p))
+                .type(p.getType())
+                .trustTier(p.getTrustTier())
                 .build();
     }
 
@@ -164,6 +166,8 @@ public class CatalogService {
                 .rating(p.getRating())
                 .installCount(p.getInstallCount())
                 .pricing(toPricing(p))
+                .type(p.getType())
+                .trustTier(p.getTrustTier())
                 .build();
     }
 

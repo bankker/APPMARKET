@@ -3,7 +3,11 @@ package ai.wukong.market.review;
 import ai.wukong.market.error.ApiException;
 import ai.wukong.market.registry.domain.Plugin;
 import ai.wukong.market.registry.domain.PluginRepository;
+import ai.wukong.market.registry.domain.PluginVersion;
+import ai.wukong.market.registry.domain.PluginVersionRepository;
 import ai.wukong.market.review.domain.PluginReview;
+import ai.wukong.plugin.contract.manifest.PluginManifest;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,10 +32,47 @@ public class AdminModerationController {
 
     private final ReviewService reviews;
     private final PluginRepository plugins;
+    private final PluginVersionRepository versions;
+    private final ObjectMapper objectMapper;
 
-    public AdminModerationController(ReviewService reviews, PluginRepository plugins) {
+    public AdminModerationController(ReviewService reviews, PluginRepository plugins,
+                                    PluginVersionRepository versions, ObjectMapper objectMapper) {
         this.reviews = reviews;
         this.plugins = plugins;
+        this.versions = versions;
+        this.objectMapper = objectMapper;
+    }
+
+    public record ReviewDetail(Long id, String pluginId, String version, String state, String findings,
+                               String type, String trustTier, java.util.List<String> requestedScopes,
+                               String contentHash, String signingKeyId, String signatureAlg, String manifestJson) {
+    }
+
+    /** Full submission detail for reviewers — including the manifest of a pending (not-yet-served) version. */
+    @GetMapping("/reviews/{id}/detail")
+    public ReviewDetail reviewDetail(@org.springframework.web.bind.annotation.PathVariable long id) {
+        PluginReview r = reviews.find(id);
+        Plugin p = plugins.findById(r.getPluginId()).orElse(null);
+        PluginVersion v = versions.findByPluginIdAndVersion(r.getPluginId(), r.getVersion()).orElse(null);
+        java.util.List<String> scopes = java.util.List.of();
+        String manifestJson = null, hash = null, keyId = null, alg = null;
+        if (v != null) {
+            manifestJson = v.getManifestJson();
+            hash = v.getContentHash();
+            keyId = v.getSigningKeyId();
+            alg = v.getSignatureAlg();
+            try {
+                PluginManifest m = objectMapper.readValue(v.getManifestJson(), PluginManifest.class);
+                if (m.getRequestedScopes() != null) {
+                    scopes = m.getRequestedScopes();
+                }
+            } catch (Exception ignored) {
+                // leave scopes empty if the manifest can't be parsed
+            }
+        }
+        return new ReviewDetail(r.getId(), r.getPluginId(), r.getVersion(), r.getState(), r.getFindings(),
+                p != null ? p.getType() : null, p != null ? p.getTrustTier() : null,
+                scopes, hash, keyId, alg, manifestJson);
     }
 
     public record DecisionRequest(String reviewer, String notes) {

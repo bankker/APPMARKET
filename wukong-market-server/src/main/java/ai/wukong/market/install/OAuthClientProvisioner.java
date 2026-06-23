@@ -51,6 +51,12 @@ public class OAuthClientProvisioner {
         return new Provisioned(client, secret.plaintext());
     }
 
+    /** Remove the provisioned client for an (instance, plugin) — used on uninstall. */
+    @Transactional
+    public void revoke(String instanceId, String pluginId) {
+        clients.findByInstanceIdAndPluginId(instanceId, pluginId).ifPresent(clients::delete);
+    }
+
     private static String newClientId(String pluginId) {
         String slug = pluginId.replaceAll("[^a-zA-Z0-9]", "_");
         if (slug.length() > 40) {

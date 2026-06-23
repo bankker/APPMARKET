@@ -38,6 +38,7 @@ onMounted(load)
           <div class="meta">提交 #{{ r.id }} · 状态 <span class="st">{{ r.state }}</span></div>
         </div>
         <div class="acts">
+          <RouterLink :to="`/ops/reviews/${r.id}`" class="wk-btn wk-btn-ghost sm"><WkIcon name="doc" :size="14" /> 详情</RouterLink>
           <button class="wk-btn wk-btn-ghost sm" @click="decide(r, false)"><WkIcon name="x" :size="14" /> 驳回</button>
           <button class="wk-btn wk-btn-declarative sm" @click="decide(r, true)"><WkIcon name="check" :size="14" /> 通过</button>
         </div>

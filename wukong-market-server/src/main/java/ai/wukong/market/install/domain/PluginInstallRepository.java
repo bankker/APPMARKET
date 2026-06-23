@@ -8,5 +8,7 @@ public interface PluginInstallRepository extends JpaRepository<PluginInstall, Lo
 
     Optional<PluginInstall> findByInstanceIdAndPluginId(String instanceId, String pluginId);
 
+    java.util.List<PluginInstall> findByInstanceId(String instanceId);
+
     long countByPluginId(String pluginId);
 }

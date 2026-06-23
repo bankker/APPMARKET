@@ -9,6 +9,7 @@ const route = useRoute()
 const tabs = [
   { to: '/dev', label: '概览', icon: 'box', exact: true },
   { to: '/dev/publish', label: '发布向导', icon: 'upload' },
+  { to: '/dev/versions', label: '版本管理', icon: 'layers' },
   { to: '/dev/analytics', label: '收入分析', icon: 'chart' },
   { to: '/dev/keys', label: 'API Key', icon: 'key' },
 ]

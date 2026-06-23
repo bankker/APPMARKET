@@ -43,6 +43,9 @@ export const api = {
   // Instance-facing (§2.5/2.6) — Bearer wk_inst
   install: (id, body, token) => request('POST', `/api/v1/plugins/${encodeURIComponent(id)}/install`, { body, token }),
   heartbeat: (body, token) => request('POST', '/api/v1/licenses/heartbeat', { body, token }),
+  installs: (token) => request('GET', '/api/v1/installs', { token }),
+  uninstall: (id, token) => request('POST', `/api/v1/plugins/${encodeURIComponent(id)}/uninstall`, { token }),
+  accountBilling: (token) => request('GET', '/api/v1/account/billing', { token }),
 
   // Developer Portal — Bearer wk_pub
   devPlugins: (token) => request('GET', '/api/dev/v1/plugins', { token }),
@@ -59,6 +62,7 @@ export const api = {
   adminRegisterDeveloper: (body, token) => request('POST', '/api/admin/v1/developers', { body, token }),
   adminRegisterInstance: (body, token) => request('POST', '/api/admin/v1/instances', { body, token }),
   adminReviews: (state, token) => request('GET', `/api/admin/v1/reviews${state ? `?state=${state}` : ''}`, { token }),
+  adminReviewDetail: (id, token) => request('GET', `/api/admin/v1/reviews/${id}/detail`, { token }),
   adminApprove: (id, body, token) => request('POST', `/api/admin/v1/reviews/${id}/approve`, { body, token }),
   adminReject: (id, body, token) => request('POST', `/api/admin/v1/reviews/${id}/reject`, { body, token }),
   adminSetPluginStatus: (id, status, token) => request('POST', `/api/admin/v1/plugins/${encodeURIComponent(id)}/status?status=${status}`, { token }),

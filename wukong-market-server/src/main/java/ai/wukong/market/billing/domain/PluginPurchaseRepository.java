@@ -9,4 +9,6 @@ public interface PluginPurchaseRepository extends JpaRepository<PluginPurchase, 
     List<PluginPurchase> findByDeveloperId(String developerId);
 
     List<PluginPurchase> findByPluginId(String pluginId);
+
+    List<PluginPurchase> findByInstanceId(String instanceId);
 }

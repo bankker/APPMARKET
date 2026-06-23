@@ -94,6 +94,11 @@ public class ReviewService {
     }
 
     @Transactional(readOnly = true)
+    public PluginReview find(long id) {
+        return reviews.findById(id).orElseThrow(() -> ApiException.notFound("review not found: " + id));
+    }
+
+    @Transactional(readOnly = true)
     public List<PluginReview> queue(String state) {
         if (state != null && !state.isBlank()) {
             return reviews.findByState(state);

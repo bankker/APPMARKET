@@ -9,4 +9,6 @@ public interface PluginLicenseRepository extends JpaRepository<PluginLicense, Lo
     Optional<PluginLicense> findByInstanceIdAndPluginId(String instanceId, String pluginId);
 
     Optional<PluginLicense> findByLicenseKey(String licenseKey);
+
+    java.util.List<PluginLicense> findByInstanceId(String instanceId);
 }

@@ -79,6 +79,34 @@ public class InstallService {
                 .build();
     }
 
+    /** An installed plugin as shown in the consumer's "installed plugins" page. */
+    public record InstalledView(String pluginId, String name, String type, String trustTier,
+                                String version, String clientId, java.time.Instant installedAt) {
+    }
+
+    @Transactional(readOnly = true)
+    public List<InstalledView> listInstalls(String instanceId) {
+        return installs.findByInstanceId(instanceId).stream().map(i -> {
+            Plugin p = plugins.findById(i.getPluginId()).orElse(null);
+            return new InstalledView(i.getPluginId(), p != null ? p.getName() : i.getPluginId(),
+                    p != null ? p.getType() : null, p != null ? p.getTrustTier() : null,
+                    i.getVersion(), i.getClientId(), i.getInstalledAt());
+        }).toList();
+    }
+
+    /** Uninstall: revoke the provisioned OAuth client, drop the install record, decrement the count. */
+    @Transactional
+    public void uninstall(String instanceId, String pluginId) {
+        PluginInstall inst = installs.findByInstanceIdAndPluginId(instanceId, pluginId)
+                .orElseThrow(() -> ApiException.notFound("Not installed: " + pluginId));
+        provisioner.revoke(instanceId, pluginId);
+        installs.delete(inst);
+        plugins.findById(pluginId).ifPresent(p -> {
+            p.setInstallCount(Math.max(0, p.getInstallCount() - 1));
+            plugins.save(p);
+        });
+    }
+
     private void recordInstall(String instanceId, Plugin plugin, String version, String clientId) {
         PluginInstall install = installs.findByInstanceIdAndPluginId(instanceId, plugin.getPluginId())
                 .orElse(null);

@@ -31,6 +31,11 @@ public class DeveloperApiKeyAuthFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain chain) throws ServletException, IOException {
+        // Self-serve register/login are public — they are how a developer obtains their first key.
+        if (request.getServletPath().startsWith("/api/dev/v1/auth/")) {
+            chain.doFilter(request, response);
+            return;
+        }
         Optional<String> token = BearerSupport.bearer(request);
         if (token.isEmpty()) {
             BearerSupport.writeError(response, mapper, HttpStatus.UNAUTHORIZED.value(),

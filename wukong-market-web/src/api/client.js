@@ -47,6 +47,10 @@ export const api = {
   uninstall: (id, token) => request('POST', `/api/v1/plugins/${encodeURIComponent(id)}/uninstall`, { token }),
   accountBilling: (token) => request('GET', '/api/v1/account/billing', { token }),
 
+  // Developer self-serve auth (public — no key needed)
+  devRegister: (body) => request('POST', '/api/dev/v1/auth/register', { body }),
+  devLogin: (body) => request('POST', '/api/dev/v1/auth/login', { body }),
+
   // Developer Portal — Bearer wk_pub
   devPlugins: (token) => request('GET', '/api/dev/v1/plugins', { token }),
   devRegisterPlugin: (body, token) => request('POST', '/api/dev/v1/plugins', { body, token }),

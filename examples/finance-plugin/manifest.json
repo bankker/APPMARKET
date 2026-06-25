@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "v1",
+  "plugin": {
+    "id": "acme.finance",
+    "name": "财务管理",
+    "version": "1.0.0"
+  },
+
+  "requestedScopes": ["customer:view", "customer:update", "task:create"],
+
+  "endpoints": {
+    "baseUrl": "https://finance.acme.example",
+    "health": "/healthz"
+  },
+
+  "customFields": [
+    { "entity": "customer", "label": "信用额度",     "type": "number", "required": false, "searchable": true,  "showInList": true,  "unique": false },
+    { "entity": "customer", "label": "应收账款余额", "type": "number", "required": false, "searchable": false, "showInList": true,  "unique": false },
+    { "entity": "customer", "label": "账期天数",     "type": "number", "required": false, "searchable": false, "showInList": false, "unique": false },
+    { "entity": "customer", "label": "付款条款",     "type": "text",   "required": false, "searchable": false, "showInList": false, "unique": false }
+  ],
+
+  "aiApplications": [
+    {
+      "code": "acme_finance_assistant",
+      "label": "财务助手",
+      "iconName": "chart",
+      "description": "基于客户的财务字段回答应收账款、信用额度、账期与对账问题，并可创建跟进任务。",
+      "systemPrompt": "你是企业财务助手。依据 CRM 客户的财务字段（信用额度、应收账款余额、账期天数、付款条款）回答问题；涉及逾期或超限时，建议创建跟进任务。",
+      "defaultRagEnabled": false,
+      "toolGroups": ["knowledge"],
+      "recommendedQuestions": [
+        "哪些客户应收账款已逾期？",
+        "本月预计回款多少？",
+        "给信用额度超限的客户创建跟进任务"
+      ]
+    }
+  ],
+
+  "eventSubscriptions": [
+    { "event": "customer.created", "endpoint": "/hooks/customer-created" }
+  ]
+}

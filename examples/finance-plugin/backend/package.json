@@ -1,0 +1,13 @@
+{
+  "name": "acme-finance-plugin-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "财务管理插件后端骨架(connected 形态)——零依赖,node server.js 即可运行",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -21,7 +21,7 @@ services:
       WUKONG_SIGNING_DEV_EPHEMERAL: "true"   # DEV ONLY: generate a throwaway signing key on boot
       WUKONG_ADMIN_TOKEN: dev-admin-token    # operator token for /api/admin/v1
     ports:
-      - "8088:8080"   # API on host :8088 (8080 is taken by another container)
+      - "8095:8080"   # API on host :8095 (8080/8088 are taken by other containers, incl. the AI CRM)
 
   web:
     build: ./wukong-market-web      # Vue 3 SPA served by nginx (proxies /api → app:8080)
